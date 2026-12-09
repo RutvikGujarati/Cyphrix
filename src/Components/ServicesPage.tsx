@@ -7,6 +7,8 @@ import {
     Infinity, Component, ClipboardList, ArrowRight, Code2, ShieldAlert, TestTube2
 } from 'lucide-react';
 import SecurityCTA from './SecurityCTA';
+import { servicePages, servicePath } from '../Data/servicePages';
+import './ServiceDetailPage.css';
 
 const ServicesPage: React.FC = () => {
     const [activeTab, setActiveTab] = useState<'Development' | 'Security' | 'QA'>('Development');
@@ -72,9 +74,9 @@ const ServicesPage: React.FC = () => {
                     
                 >
                     <span className="section-label">Engineering Hub</span>
-                    <h1 style={{ fontSize: 'clamp(32px, 8vw, 72px)' }}>Our <span className="text-gradient">Core Matrix</span></h1>
+                    <h1 style={{ fontSize: 'clamp(32px, 8vw, 72px)' }}>Blockchain, Web3 &amp; <span className="text-gradient">Security Services</span></h1>
                     <p style={{ maxWidth: '700px', margin: '24px auto', fontSize: '16px', color: 'var(--text-muted)' }}>
-                        Precision-engineered solutions for the next generation of decentralized infrastructure.
+                        Blockchain development, smart contract auditing and quality assurance, from prototype to deployment.
                     </p>
                 </motion.div>
             </header>
@@ -145,7 +147,7 @@ const ServicesPage: React.FC = () => {
                                             <div style={{ color: 'var(--accent-mint)', marginBottom: '16px' }}>
                                                 {getIcon(service.icon)}
                                             </div>
-                                            <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '4px' }}>{service.title}</h3>
+                                            <h2 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '4px' }}>{service.title}</h2>
                                             <p style={{ fontSize: '10px', fontWeight: '800', color: 'var(--accent-blue)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{service.tagline}</p>
                                         </div>
 
@@ -179,19 +181,26 @@ const ServicesPage: React.FC = () => {
                                             )}
                                         </div>
 
-                                        <div 
+                                        <a
+                                            href={servicePages.find(item => item.serviceId === service.id) ? servicePath(servicePages.find(item => item.serviceId === service.id)!) : '/inquiry'}
                                             style={{ padding: '16px 24px', background: 'rgba(255,255,255,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
-                                            onClick={() => window.location.href='/inquiry'}
                                         >
-                                            <span style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '0.1em' }}>INITIATE</span>
+                                            <span style={{ fontSize: '12px', fontWeight: '900', letterSpacing: '0.05em' }}>{servicePages.some(item => item.serviceId === service.id) ? 'Explore service' : 'Discuss this service'}</span>
                                             <ArrowRight size={14} />
-                                        </div>
+                                        </a>
                                     </div>
                                 </motion.div>
                             ))}
                         </motion.div>
                     </AnimatePresence>
                 </div>
+            </section>
+
+            <section className="container service-directory" aria-labelledby="core-services-directory">
+                <h2 id="core-services-directory">Explore our core services</h2>
+                <nav aria-label="Core service pages">
+                    {servicePages.map(service => <a key={service.slug} href={servicePath(service)}>{service.label}</a>)}
+                </nav>
             </section>
 
             <SecurityCTA />

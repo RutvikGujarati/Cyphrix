@@ -25,6 +25,7 @@
             "destination": "/index.html"
         },
         { "source": "/services", "destination": "/services/index.html" },
+        { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
         { "source": "/projects", "destination": "/projects/index.html" },
         { "source": "/research", "destination": "/research/index.html" },
         { "source": "/inquiry", "destination": "/inquiry/index.html" },

@@ -1,0 +1,29 @@
+.service-detail { padding-top: 130px; padding-bottom: 32px; }
+.service-breadcrumb { display: flex; flex-wrap: wrap; gap: 10px; font-size: .875rem; color: var(--text-muted); }
+.service-breadcrumb a, .service-related a { color: var(--accent-blue); }
+.service-detail-hero { max-width: 860px; padding: 48px 0; }
+.service-detail-hero > svg { color: var(--accent-blue); margin-bottom: 20px; }
+.service-detail-hero h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); overflow-wrap: anywhere; }
+.service-detail p { color: var(--text-muted); line-height: 1.75; }
+.service-detail-hero p { font-size: 1.125rem; margin: 24px 0 32px; }
+.service-detail h2 { font-size: clamp(1.375rem, 2.5vw, 2rem); margin-bottom: 24px; }
+.service-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.service-detail-grid section { border: 1px solid var(--border); background: var(--card-bg); padding: clamp(24px, 4vw, 40px); }
+.service-detail li { color: var(--text-muted); line-height: 1.65; margin-bottom: 12px; }
+.service-detail ul { padding-left: 20px; }
+.service-detail-faq, .service-related { margin-top: 56px; }
+.service-detail-faq details { padding: 20px 0; border-bottom: 1px solid var(--border); }
+.service-detail-faq summary { font-size: 1rem; cursor: pointer; font-weight: 600; }
+.service-detail-faq details p { margin: 16px 0 0; max-width: 850px; }
+.service-related nav, .service-directory nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.service-related p { margin-top: 24px; }
+.service-directory { padding: 32px 0; border-block: 1px solid var(--border); margin-top: 24px; }
+.service-directory h2 { font-size: 1.375rem; margin-bottom: 20px; }
+.service-directory a { color: var(--accent-blue); line-height: 1.65; padding: 4px 0; }
+.service-detail a:focus-visible, .service-directory a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 5px; }
+@media (max-width: 640px) {
+  .service-detail { padding-top: 105px; }
+  .service-detail-hero { padding: 32px 0; }
+  .service-detail-grid { grid-template-columns: 1fr; }
+  .service-detail-faq, .service-related { margin-top: 36px; }
+}

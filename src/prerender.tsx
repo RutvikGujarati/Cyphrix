@@ -11,6 +11,8 @@ import ContactPage from './Components/ContactPage';
 import RequestAuditPage from './Components/RequestAuditPage';
 import FlowOfAuditPage from './Components/FlowOfAuditPage';
 import PartnerWithUsPage from './Components/PartnerWithUsPage';
+import ServiceDetailPage from './Components/ServiceDetailPage';
+import { servicePages, servicePath } from './Data/servicePages';
 export { pages, getPage, siteUrl, socialImage, structuredData } from './seo';
 
 const routeComponents = {
@@ -20,8 +22,10 @@ const routeComponents = {
   '/partnerwithus': PartnerWithUsPage,
 };
 
-export function renderPage(pathname: keyof typeof routeComponents) {
-  const Page = routeComponents[pathname];
+export function renderPage(pathname: string) {
+  const Page = routeComponents[pathname as keyof typeof routeComponents];
+  const service = servicePages.find(item => servicePath(item) === pathname);
+  if (!Page && !service) throw new Error(`Cannot prerender unknown route: ${pathname}`);
   return renderToStaticMarkup(
     <MemoryRouter initialEntries={[pathname]}>
       <MotionConfig reducedMotion="always">
@@ -30,7 +34,7 @@ export function renderPage(pathname: keyof typeof routeComponents) {
         <div className="bg-layer-extra" />
         <div className="bg-layer-nodes" />
         <NavBar onNavigate={() => {}} />
-        <main><Page /></main>
+        <main>{service ? <ServiceDetailPage serviceSlug={service.slug} /> : <Page />}</main>
         <Footer />
       </div>
       </MotionConfig>

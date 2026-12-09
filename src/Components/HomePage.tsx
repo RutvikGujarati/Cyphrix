@@ -25,11 +25,11 @@ const HomePage: React.FC = () => {
           className="container"
         >
           <span className="section-label">
-            Enterprise Smart Contract Security
+            Security-focused blockchain engineering
           </span>
           <h1>
-            Smart Contract Audits &amp;{" "}
-            <span className="text-gradient">Blockchain Security</span>
+            Blockchain Development &amp;{" "}
+            <span className="text-gradient">Web3 Security</span>
           </h1>
           <p
             style={{
@@ -39,9 +39,8 @@ const HomePage: React.FC = () => {
               color: "var(--text-muted)",
             }}
           >
-            Cyphrix builds industrial-grade blockchain infrastructure and
-            rigorous security architectures — so your protocol ships without
-            compromise.
+            Cyphrix Technologies builds blockchain applications and smart contracts,
+            with security reviews and testing from prototype to deployment.
           </p>
           <p className="home-scope">
             Review Solidity, Rust and Move contracts, test web applications and APIs,
@@ -300,8 +299,9 @@ const HomePage: React.FC = () => {
               Smart Contract &amp; <span className="text-gradient">Web3 Services</span>
             </h2>
             <p className="home-scope">
-              Explore our <a href="/services">development, security and testing services</a>,
-              follow the <a href="/flowofaudit">audit methodology</a>, or read the{' '}
+              Explore <a href="/services/blockchain-development">blockchain development</a>,{' '}
+              <a href="/services/smart-contract-development">smart contract engineering</a> and{' '}
+              <a href="/services/smart-contract-audit">security audits</a>, or read the{' '}
               <a href="/projects#security-reports">published security reports</a> to see
               how findings and recommendations are documented.
             </p>

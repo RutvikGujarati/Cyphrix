@@ -4,6 +4,8 @@ import HomePage from './Components/HomePage';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import Footer from './Components/Footer';
 import PageMetadata from './Components/PageMetadata';
+import { servicePages, servicePath } from './Data/servicePages';
+const ServiceDetailPage = lazy(() => import('./Components/ServiceDetailPage'));
 const ContactPage = lazy(() => import('./Components/ContactPage'));
 const ProjectsPage = lazy(() => import('./Components/ProjectsPage'));
 const ResearchPage = lazy(() => import('./Components/ResearchPage'));
@@ -83,6 +85,7 @@ function App() {
           <Route path="/inquiry" element={<ContactPage />} />
           <Route path="/request-audit" element={<RequestAuditPage />} />
           <Route path="/services" element={<ServicesPage />} />
+          {servicePages.map(service => <Route key={service.slug} path={servicePath(service)} element={<ServiceDetailPage serviceSlug={service.slug} />} />)}
           <Route path="/flowofaudit" element={<FlowOfAuditPage />} />
           <Route path="/partnerwithus" element={<PartnerWithUsPage />} />
         </Routes>

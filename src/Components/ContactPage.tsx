@@ -172,7 +172,7 @@ const ContactPage = () => {
                     variants={revealVariant}
                 >
                     <span className="section-label">Technical Intake</span>
-                    <h1>Initialize <span className="text-gradient">Secure Contact</span></h1>
+                    <h1>Contact <span className="text-gradient">Cyphrix Technologies</span></h1>
                     <p style={{ maxWidth: '700px', margin: '24px auto', fontSize: '18px', color: 'var(--text-muted)' }}>
                         Our engineering team is available for high-criticality smart contract audits and infrastructure architecture review.
                     </p>
