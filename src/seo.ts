@@ -3,7 +3,21 @@ import { servicePages, servicePath } from './Data/servicePages';
 export const siteUrl = 'https://www.cyphrixtech.com';
 export const socialImage = `${siteUrl}/social-preview.jpg`;
 
-export const pages = [
+export interface SEOPage {
+  path: string;
+  label: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+export const notFoundPage: SEOPage = {
+  path: '/404', label: 'Page not found', title: 'Page Not Found | Cyphrix Technologies',
+  description: 'This page could not be found. Explore Cyphrix services, projects or contact our team.',
+  noindex: true,
+};
+
+export const pages: SEOPage[] = [
   { path: '/', label: 'Home', title: 'Blockchain & Web3 Development Company | Cyphrix', description: 'Cyphrix Technologies delivers blockchain development, Web3 solutions, smart contract development, security audits and enterprise blockchain services.' },
   { path: '/services', label: 'Services', title: 'Blockchain, Web3 & Security Services | Cyphrix', description: "Explore Cyphrix Technologies' blockchain development, smart contract auditing, Web3 engineering and enterprise blockchain services." },
   { path: '/projects', label: 'Projects & Reports', title: 'Blockchain Projects & Published Audit Reports | Cyphrix', description: 'Explore Cyphrix blockchain engineering projects and published security reports, including smart contract audits and web application penetration assessments.' },
@@ -13,11 +27,11 @@ export const pages = [
   { path: '/inquiry', label: 'Contact & Team', title: 'Contact Cyphrix Technologies | Discuss Your Project', description: 'Contact Cyphrix Technologies for blockchain development, smart contract audits, Web3 applications and technology consulting. Meet our engineering team.' },
   { path: '/request-audit', label: 'Request an Audit', title: 'Request a Smart Contract or Security Audit | Cyphrix', description: 'Request a security audit from Cyphrix Technologies. Share your project scope, audit requirements and contact details through our verified audit intake form.' },
   ...servicePages.map(service => ({ path: servicePath(service), label: service.label, title: service.title, description: service.description })),
-] as const;
+];
 
 export function getPage(pathname: string) {
   const path = pathname.replace(/\/$/, '') || '/';
-  return pages.find(page => page.path === path) ?? pages[0];
+  return pages.find(page => page.path === path) ?? notFoundPage;
 }
 
 export function structuredData(pathname: string) {

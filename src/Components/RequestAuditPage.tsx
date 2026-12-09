@@ -118,7 +118,7 @@ const RequestAuditPage: React.FC = () => {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                             <div className="service-card" style={{ minHeight: 'auto' }}>
                                 <div className="s-icon"><Shield size={28} /></div>
-                                <h3>Methodology</h3>
+                                <h2 className="card-heading">Methodology</h2>
                                 <p>Multi-phased security pipeline combining manual invariant analysis with adversarial fuzzing.</p>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '32px' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -133,7 +133,7 @@ const RequestAuditPage: React.FC = () => {
                             </div>
                             <div className="service-card" style={{ minHeight: 'auto' }}>
                                 <div className="s-icon"><Terminal size={28} /></div>
-                                <h3>Confidentiality</h3>
+                                <h2 className="card-heading">Confidentiality</h2>
                                 <p>Technical data is processed through secure channels with zero-disclosure scoping protocols.</p>
                             </div>
                         </div>

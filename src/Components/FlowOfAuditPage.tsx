@@ -150,7 +150,7 @@ const FlowOfAuditPage = () => {
               variants={revealVariant}
             >
               <div className="service-card h-100">
-                <h3
+                <h2
                   style={{
                     fontSize: "18px",
                     color: "var(--accent-blue)",
@@ -159,7 +159,7 @@ const FlowOfAuditPage = () => {
                   }}
                 >
                   Auditing process (overview)
-                </h3>
+                </h2>
                 <div
                   style={{
                     display: "flex",
@@ -229,7 +229,7 @@ const FlowOfAuditPage = () => {
               variants={revealVariant}
             >
               <div className="service-card h-100">
-                <h3
+                <h2
                   style={{
                     fontSize: "18px",
                     color: "var(--accent-blue)",
@@ -238,7 +238,7 @@ const FlowOfAuditPage = () => {
                   }}
                 >
                   Business logic review
-                </h3>
+                </h2>
                 <p
                   style={{
                     fontSize: "13px",

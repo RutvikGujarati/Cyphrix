@@ -44,7 +44,7 @@ const ResearchPage: React.FC = () => {
                         <div style={{ display: 'flex', gap: '32px', alignItems: 'flex-start' }}>
                             <div style={{ color: 'var(--accent-blue)', background: 'rgba(0, 212, 255, 0.05)', padding: '12px', borderRadius: '12px' }}><Globe size={32} /></div>
                             <div>
-                                <h3 style={{ fontSize: '24px', fontWeight: '800', marginBottom: '16px' }}>Our vision</h3>
+                                <h2 className="card-heading" style={{ fontSize: '24px', fontWeight: '800', marginBottom: '16px' }}>Our vision</h2>
                                 <p style={{ color: 'var(--text-muted)', lineHeight: '1.8', fontSize: '16px', maxWidth: '900px' }}>
                                     Our long-term vision is to strengthen blockchain and digital security standards through continuous research, tool-building, responsible vulnerability discovery, and protocol hardening. We do not only audit systems - we study how they fail and how to make them resilient by design.
                                 </p>

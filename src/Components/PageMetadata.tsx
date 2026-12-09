@@ -9,6 +9,7 @@ export default function PageMetadata() {
     document.title = page.title;
     for (const [attribute, key, value] of [
       ['name', 'description', page.description],
+      ['name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow'],
       ['property', 'og:title', page.title],
       ['property', 'og:description', page.description],
       ['property', 'og:url', `${siteUrl}${page.path}`],
@@ -26,12 +27,14 @@ export default function PageMetadata() {
       meta.content = value;
     }
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
+    if (page.noindex) {
+      canonical?.remove();
+    } else if (!canonical) {
       canonical = document.createElement('link');
       canonical.rel = 'canonical';
       document.head.append(canonical);
     }
-    canonical.href = `${siteUrl}${page.path}`;
+    if (canonical && !page.noindex) canonical.href = `${siteUrl}${page.path}`;
     let schema = document.getElementById('site-schema');
     if (!schema) {
       schema = document.createElement('script');

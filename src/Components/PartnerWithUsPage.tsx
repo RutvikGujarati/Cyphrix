@@ -162,7 +162,7 @@ const PartnerWithUsPage = () => {
             animate="visible"
             variants={revealVariant}
           >
-            <h3
+            <h2 className="card-heading"
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -172,7 +172,7 @@ const PartnerWithUsPage = () => {
             >
               <Handshake size={24} color="var(--accent-mint)" /> Referral
               Program Overview
-            </h3>
+            </h2>
             <p
               style={{
                 color: "var(--text-muted)",
@@ -204,7 +204,7 @@ const PartnerWithUsPage = () => {
               <div className="s-icon">
                 <CircleCheckBig size={24} />
               </div>
-              <h3>Eligibility</h3>
+              <h2 className="card-heading">Eligibility</h2>
               <div style={{ marginTop: "24px" }}>
                 {eligibility.map((item, i) => (
                   <div
@@ -245,7 +245,7 @@ const PartnerWithUsPage = () => {
               <div className="s-icon">
                 <BadgeDollarSign size={24} />
               </div>
-              <h3>Commission Payouts</h3>
+              <h2 className="card-heading">Commission Payouts</h2>
               <div style={{ marginTop: "24px" }}>
                 {payments.map((item, i) => (
                   <div
@@ -286,9 +286,9 @@ const PartnerWithUsPage = () => {
             animate="visible"
             variants={revealVariant}
           >
-            <h3 style={{ marginBottom: "16px", color: "var(--accent-gold)" }}>
+            <h2 className="card-heading" style={{ marginBottom: "16px", color: "var(--accent-gold)" }}>
               Example Calculation
-            </h3>
+            </h2>
             <p style={{ fontSize: "20px", color: "var(--text-muted)" }}>
               On a{" "}
               <span style={{ color: "#fff", fontWeight: "800" }}>$15,000</span>{" "}

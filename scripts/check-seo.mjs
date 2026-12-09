@@ -27,6 +27,12 @@ for (const location of locations) {
   assert.ok(!descriptions.has(description[0]), `${location}: unique description`);
   descriptions.add(description[0]);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${location}: exactly one H1 in readable HTML`);
+  let previousLevel = 0;
+  for (const heading of html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
+    const level = Number(heading[1]);
+    assert.ok(level <= previousLevel + 1, `${location}: heading level skipped before ${textContent(heading[2])}`);
+    previousLevel = level;
+  }
   assert.ok(html.includes(`<link rel="canonical" href="${location}"`), `${location}: canonical URL`);
   assert.ok(html.includes(`<meta property="og:url" content="${location}"`), `${location}: social URL`);
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image"'), `${location}: social preview`);
@@ -69,4 +75,26 @@ const robots = await readFile('dist/robots.txt', 'utf8');
 assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
 assert.ok(!robots.includes('Disallow: /\n'));
 assert.ok(!/<script[^>]+src=/.test(htmlPages.get('/')), 'Keep the homepage free of external JavaScript requests');
-console.log(`SEO checks passed for ${locations.length} static pages: metadata, headings, schema, sitemaps, robots and internal links.`);
+const services = JSON.parse(await readFile('src/Data/services.json', 'utf8')).services;
+const catalogue = htmlPages.get('/services');
+const catalogueBody = catalogue.match(/<main>([\s\S]*?)<\/main>/)[1];
+for (const service of services) {
+  assert.ok(textContent(catalogueBody).includes(service.title), `Service ${service.id} must be readable without clicking a tab`);
+  assert.ok(catalogue.includes(`id="service-${service.id}"`), `Service ${service.id} needs a stable fragment URL`);
+}
+assert.ok(!/\bhidden=""/.test(catalogue), 'All services must be visible by default, including without JavaScript');
+assert.ok(catalogue.includes('aria-pressed="true"'), 'The active filter must be announced');
+const notFound = await readFile('dist/404.html', 'utf8');
+assert.ok(notFound.includes('<meta name="robots" content="noindex, follow"'));
+assert.ok(!notFound.includes('rel="canonical"'), 'Error pages must not canonicalize to the homepage');
+assert.ok(notFound.includes('This page isn’t here.'));
+assert.ok(!sitemap.includes('/404'), 'Error pages must not appear in the sitemap');
+const configuration = JSON.parse(await readFile('vercel.json', 'utf8'));
+assert.ok(configuration.redirects.some(rule => rule.permanent && rule.destination === `${origin}/:path*`), 'Canonical domain redirect must be recorded in source');
+for (const location of locations) {
+  const path = new URL(location).pathname;
+  assert.ok(configuration.rewrites.some(rule => rule.source === path), `${path}: explicit server route`);
+}
+assert.ok(!configuration.rewrites.some(rule => rule.destination === '/app.html' || rule.source === '/services/:slug'), 'Unknown URLs must fall through to a real 404');
+await assert.rejects(stat('dist/app.html'), { code: 'ENOENT' }, 'The old indexable application shell must not be published');
+console.log(`SEO checks passed: ${locations.length} pages, ${services.length} services, heading order, schema, links, sitemap and 404 configuration.`);

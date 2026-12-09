@@ -184,7 +184,7 @@ const ContactPage = () => {
                     <div className="services-grid">
                         <motion.div className="service-card" animate="visible" variants={revealVariant}>
                             <div className="s-icon"><Mail size={28} /></div>
-                            <h3>Inquiry Process</h3>
+                            <h2 className="card-heading">Inquiry Process</h2>
                             <p>All inquiries are handled through a secure verification channel. We prioritize protocols with upcoming mainnet deployments.</p>
                             <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '24px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>

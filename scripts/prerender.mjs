@@ -14,7 +14,7 @@ try {
     plugins: [react()],
     build: { ssr: 'src/prerender.tsx', outDir: serverBuild, emptyOutDir: true, minify: false },
   });
-  const { renderPage, pages, siteUrl, socialImage, structuredData } = await import(pathToFileURL(`${serverBuild}/prerender.js`).href);
+  const { renderPage, pages, siteUrl, socialImage, structuredData, notFoundPage } = await import(pathToFileURL(`${serverBuild}/prerender.js`).href);
   let html = await readFile('dist/index.html', 'utf8');
   const cssFiles = (await readdir('dist/assets')).filter(name => name.endsWith('.css'));
   cssFiles.sort((left, right) => Number(right.startsWith('index-')) - Number(left.startsWith('index-')) || left.localeCompare(right));
@@ -37,7 +37,8 @@ try {
       ['name', 'twitter:image', socialImage], ['name', 'twitter:image:alt', 'Cyphrix Technologies emblem'],
     ].map(([attribute, key, value]) => `<meta ${attribute}="${key}" content="${escape(value)}" />`).join('\n');
     const schema = JSON.stringify(structuredData(page.path)).replace(/</g, '\\u003c');
-    return result.replace('</head>', `<link rel="canonical" href="${siteUrl}${page.path}" />\n${tags}\n<script id="site-schema" type="application/ld+json">${schema}</script>\n</head>`);
+    const canonical = page.noindex ? '<meta name="robots" content="noindex, follow" />' : `<link rel="canonical" href="${siteUrl}${page.path}" />`;
+    return result.replace('</head>', `${canonical}\n${tags}\n<script id="site-schema" type="application/ld+json">${schema}</script>\n</head>`);
   }
 
   function extractStyles(markup) {
@@ -56,7 +57,12 @@ try {
     return { markup: result, css };
   }
 
-  await writeFile('dist/app.html', metadata(html, pages[0]));
+  const notFoundContent = extractStyles(renderPage(notFoundPage.path));
+  const notFoundHtml = metadata(html, notFoundPage)
+    .replace('<div id="root"></div>', `<div id="root">${notFoundContent.markup}</div>`)
+    .replace('</head>', `<style>${notFoundContent.css}</style>\n</head>`)
+    .replace(/<script\b[^>]*type="module"[^>]*>[\s\S]*?<\/script>/g, '');
+  await writeFile('dist/404.html', notFoundHtml);
   const particleSource = (await readFile('src/particles.ts', 'utf8')).replace('export function mountParticles', 'function mountParticles');
   const { code } = await transformWithEsbuild(`${particleSource}\nconst canvas = document.querySelector('[data-particles]'); if (canvas) mountParticles(canvas);`, 'particles.ts', { loader: 'ts', minify: true, format: 'iife' });
   const hash = `sha256-${createHash('sha256').update(code).digest('base64')}`;

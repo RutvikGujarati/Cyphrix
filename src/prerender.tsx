@@ -12,14 +12,16 @@ import RequestAuditPage from './Components/RequestAuditPage';
 import FlowOfAuditPage from './Components/FlowOfAuditPage';
 import PartnerWithUsPage from './Components/PartnerWithUsPage';
 import ServiceDetailPage from './Components/ServiceDetailPage';
+import NotFoundPage from './Components/NotFoundPage';
 import { servicePages, servicePath } from './Data/servicePages';
-export { pages, getPage, siteUrl, socialImage, structuredData } from './seo';
+export { pages, getPage, siteUrl, socialImage, structuredData, notFoundPage } from './seo';
 
 const routeComponents = {
   '/': HomePage, '/services': ServicesPage, '/projects': ProjectsPage,
   '/research': ResearchPage, '/inquiry': ContactPage,
   '/request-audit': RequestAuditPage, '/flowofaudit': FlowOfAuditPage,
   '/partnerwithus': PartnerWithUsPage,
+  '/404': NotFoundPage,
 };
 
 export function renderPage(pathname: string) {

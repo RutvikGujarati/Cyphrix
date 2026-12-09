@@ -37,6 +37,18 @@ body {
   color: var(--text-muted);
 }
 
+.not-found-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.card-heading { font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: normal; }
+.services-grid > [hidden] { display: none; }
+.service-filter-controls { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding: 4px; }
+.service-filter-controls button { min-height: 44px; }
+.service-card[role="button"]:focus-visible,
+.service-filter-controls button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
+@media (max-width: 640px) {
+  .service-filter-controls { justify-content: flex-start; }
+  .hero .container > div { flex-wrap: wrap; }
+}
+
 .brand-symbol {
   display: inline-block;
   flex: 0 0 auto;
@@ -298,7 +310,7 @@ h2 {
 /* Beautiful & Advanced Card Design (Rounded 32px) */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 48px;
 }
 
@@ -636,4 +648,12 @@ header {
 
 .modal-body {
   padding: 60px;
+}
+
+/* Keep small screens within the viewport without clipping content. */
+@media (max-width: 640px) {
+  .container { padding-inline: 20px; }
+  h1 { font-size: clamp(2rem, 9vw, 3rem); overflow-wrap: anywhere; }
+  .modal-body { padding: 24px; }
+  .service-card { min-width: 0; overflow-wrap: anywhere; }
 }

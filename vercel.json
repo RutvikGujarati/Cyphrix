@@ -15,6 +15,14 @@
             ]
         }
     ],
+    "redirects": [
+        {
+            "source": "/:path*",
+            "has": [{ "type": "host", "value": "cyphrixtech.com" }],
+            "destination": "https://www.cyphrixtech.com/:path*",
+            "permanent": true
+        }
+    ],
     "rewrites": [
         {
             "source": "/api/(.*)",
@@ -25,16 +33,18 @@
             "destination": "/index.html"
         },
         { "source": "/services", "destination": "/services/index.html" },
-        { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
+        { "source": "/services/blockchain-development", "destination": "/services/blockchain-development/index.html" },
+        { "source": "/services/blockchain-poc-development", "destination": "/services/blockchain-poc-development/index.html" },
+        { "source": "/services/smart-contract-development", "destination": "/services/smart-contract-development/index.html" },
+        { "source": "/services/smart-contract-audit", "destination": "/services/smart-contract-audit/index.html" },
+        { "source": "/services/dapp-development", "destination": "/services/dapp-development/index.html" },
+        { "source": "/services/private-blockchain-development", "destination": "/services/private-blockchain-development/index.html" },
+        { "source": "/services/ico-development", "destination": "/services/ico-development/index.html" },
         { "source": "/projects", "destination": "/projects/index.html" },
         { "source": "/research", "destination": "/research/index.html" },
         { "source": "/inquiry", "destination": "/inquiry/index.html" },
         { "source": "/request-audit", "destination": "/request-audit/index.html" },
         { "source": "/flowofaudit", "destination": "/flowofaudit/index.html" },
-        { "source": "/partnerwithus", "destination": "/partnerwithus/index.html" },
-        {
-            "source": "/(.*)",
-            "destination": "/app.html"
-        }
+        { "source": "/partnerwithus", "destination": "/partnerwithus/index.html" }
     ]
 }

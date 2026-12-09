@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import projectsData from "../Data/projects.json";
 import { Activity, ShieldCheck, Cpu, ExternalLink, X } from "lucide-react";
@@ -9,9 +9,19 @@ import SecurityCTA from "./SecurityCTA";
 const ProjectCard = memo(({ project, getProjectIcon, onOpen }: any) => (
   <motion.div
     className="service-card"
+    role="button"
+    tabIndex={0}
+    aria-haspopup="dialog"
+    aria-label={`View ${project.title}`}
     style={{ cursor: "pointer", height: "100%", minHeight: "280px" }}
     whileHover={{ translateY: -10 }}
     onClick={() => onOpen(project)}
+    onKeyDown={(event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        onOpen(project);
+      }
+    }}
     whileInView={{ opacity: 1, y: 0 }}
   >
     <div
@@ -27,7 +37,7 @@ const ProjectCard = memo(({ project, getProjectIcon, onOpen }: any) => (
       </div>
     </div>
 
-    <h3
+    <h2
       style={{
         fontSize: "24px",
         fontWeight: "800",
@@ -36,7 +46,7 @@ const ProjectCard = memo(({ project, getProjectIcon, onOpen }: any) => (
       }}
     >
       {project.title}
-    </h3>
+    </h2>
     <p
       style={{
         fontSize: "14px",
@@ -67,6 +77,37 @@ const ProjectCard = memo(({ project, getProjectIcon, onOpen }: any) => (
 
 const ProjectsPage: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<any>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const dialog = dialogRef.current;
+    dialog?.querySelector<HTMLButtonElement>('button')?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setSelectedProject(null);
+      } else if (event.key === 'Tab' && dialog) {
+        const controls = [...dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]')];
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last?.focus();
+        } else if ((!event.shiftKey && document.activeElement === last) || !dialog.contains(document.activeElement)) {
+          event.preventDefault(); first?.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [selectedProject]);
 
   const getProjectIcon = (id: number) => {
     if (id === 1) return <Activity size={24} />;
@@ -129,6 +170,10 @@ const ProjectsPage: React.FC = () => {
           >
             <motion.div
               className="modal-content"
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-dialog-title"
               initial={{ scale: 0.9, opacity: 0, y: 50 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 50 }}
@@ -136,6 +181,8 @@ const ProjectsPage: React.FC = () => {
             >
               <button
                 className="modal-close"
+                type="button"
+                aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
               >
                 <X size={20} />
@@ -148,7 +195,7 @@ const ProjectsPage: React.FC = () => {
                 >
                   Technical Analysis
                 </span>
-                <h2
+                <h2 id="project-dialog-title"
                   style={{
                     fontSize: "32px",
                     marginBottom: "24px",

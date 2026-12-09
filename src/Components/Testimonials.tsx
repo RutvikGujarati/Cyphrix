@@ -26,7 +26,7 @@ const TestimonialItem = memo(({ testimonial }: { testimonial: any }) => (
                 {testimonial.author.charAt(0)}
             </div>
             <div>
-                <h4 style={{ fontSize: '16px', margin: 0, fontWeight: '800' }}>{testimonial.author}</h4>
+                <p style={{ fontSize: '16px', margin: 0, fontWeight: '800' }}>{testimonial.author}</p>
                 <p style={{ fontSize: '12px', margin: 0, color: 'var(--text-muted)' }}>{testimonial.role} • {testimonial.company}</p>
             </div>
         </div>
