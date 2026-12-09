@@ -27,7 +27,9 @@ for (let i = 0; i < locations.length; i += 5) {
     }
     if (path === '/services') {
       assert.equal([...body.matchAll(/id="service-\d+"/g)].length, 17, 'All 17 services must reach production');
-      assert.ok(!body.includes('hidden=""'));
+      assert.equal([...body.matchAll(/\bhidden=""/g)].length, 11, 'Restore Development as the default category');
+      assert.ok(!body.includes('service-directory'), 'Remove the unwanted link strip');
+      assert.ok(body.includes('Core Matrix'), 'Restore the original Services heading');
     }
     console.log(`200 ${path}`);
   }));

@@ -79,10 +79,15 @@ const services = JSON.parse(await readFile('src/Data/services.json', 'utf8')).se
 const catalogue = htmlPages.get('/services');
 const catalogueBody = catalogue.match(/<main>([\s\S]*?)<\/main>/)[1];
 for (const service of services) {
-  assert.ok(textContent(catalogueBody).includes(service.title), `Service ${service.id} must be readable without clicking a tab`);
+  assert.ok(textContent(catalogueBody).includes(service.title), `Service ${service.id} must remain in the catalogue markup`);
   assert.ok(catalogue.includes(`id="service-${service.id}"`), `Service ${service.id} needs a stable fragment URL`);
 }
-assert.ok(!/\bhidden=""/.test(catalogue), 'All services must be visible by default, including without JavaScript');
+assert.equal([...catalogueBody.matchAll(/\bhidden=""/g)].length, 11, 'Show only the original six Development cards by default');
+assert.ok(!catalogue.includes('service-directory'), 'Do not restore the rejected extra service-link strip');
+assert.ok(catalogue.includes('Core Matrix'), 'Preserve the original Services hero');
+assert.equal([...catalogueBody.matchAll(/aria-pressed="(?:true|false)"/g)].length, 3, 'Preserve the three original category controls');
+const navStyles = await readFile('src/Components/NavBar.css', 'utf8');
+assert.ok(!/^nav\s*\{/m.test(navStyles), 'Do not apply fixed navbar positioning to in-page navigation');
 assert.ok(catalogue.includes('aria-pressed="true"'), 'The active filter must be announced');
 const notFound = await readFile('dist/404.html', 'utf8');
 assert.ok(notFound.includes('<meta name="robots" content="noindex, follow"'));

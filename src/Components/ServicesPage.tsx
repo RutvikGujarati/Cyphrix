@@ -8,16 +8,14 @@ import {
 } from 'lucide-react';
 import SecurityCTA from './SecurityCTA';
 import { servicePages, servicePath } from '../Data/servicePages';
-import './ServiceDetailPage.css';
 
 const ServicesPage: React.FC = () => {
-    type Category = 'All' | 'Development' | 'Security' | 'QA';
-    const [activeTab, setActiveTab] = useState<Category>('All');
+    type Category = 'Development' | 'Security' | 'QA';
+    const [activeTab, setActiveTab] = useState<Category>('Development');
 
     const data = servicesData;
 
     const categories: { id: Category; icon: JSX.Element; label: string }[] = [
-        { id: 'All', icon: <Layers size={18} />, label: 'All' },
         { id: 'Development', icon: <Code2 size={18} />, label: 'Development' }, // Shortened for mobile
         { id: 'Security', icon: <ShieldAlert size={18} />, label: 'Security' },
         { id: 'QA', icon: <TestTube2 size={18} />, label: 'Assurance' }
@@ -62,9 +60,9 @@ const ServicesPage: React.FC = () => {
                     
                 >
                     <span className="section-label">Engineering Hub</span>
-                    <h1 style={{ fontSize: 'clamp(32px, 8vw, 72px)' }}>Blockchain, Web3 &amp; <span className="text-gradient">Security Services</span></h1>
+                    <h1 style={{ fontSize: 'clamp(32px, 8vw, 72px)' }}>Our <span className="text-gradient">Core Matrix</span></h1>
                     <p style={{ maxWidth: '700px', margin: '24px auto', fontSize: '16px', color: 'var(--text-muted)' }}>
-                        Blockchain development, smart contract auditing and quality assurance, from prototype to deployment.
+                        Precision-engineered solutions for the next generation of decentralized infrastructure.
                     </p>
                 </motion.div>
             </header>
@@ -90,7 +88,7 @@ const ServicesPage: React.FC = () => {
                                     borderColor: activeTab === cat.id ? 'var(--accent-blue)' : 'var(--border)',
                                     background: activeTab === cat.id ? 'rgba(0, 212, 255, 0.1)' : 'transparent',
                                     color: activeTab === cat.id ? '#fff' : 'var(--text-muted)',
-                                    fontSize: '14px',
+                                    fontSize: '11px',
                                     fontWeight: '800',
                                     textTransform: 'uppercase',
                                     whiteSpace: 'nowrap',
@@ -119,7 +117,7 @@ const ServicesPage: React.FC = () => {
                                     className="service-card" 
                                     key={service.id}
                                     id={`service-${service.id}`}
-                                    hidden={activeTab !== 'All' && !categoryIds[activeTab].includes(service.id)}
+                                    hidden={!categoryIds[activeTab].includes(service.id)}
                                     style={{ padding: '0', overflow: 'hidden', minHeight: '320px' }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.02 }}
@@ -130,11 +128,11 @@ const ServicesPage: React.FC = () => {
                                                 {getIcon(service.icon)}
                                             </div>
                                             <h2 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '4px' }}>{service.title}</h2>
-                                            <p style={{ fontSize: '13px', fontWeight: '800', color: 'var(--accent-blue)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{service.tagline}</p>
+                                            <p style={{ fontSize: '10px', fontWeight: '800', color: 'var(--accent-blue)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{service.tagline}</p>
                                         </div>
 
                                         <div style={{ padding: '24px', flex: 1 }}>
-                                            <p style={{ fontSize: '16px', lineHeight: '1.6', color: 'var(--text-muted)', marginBottom: '20px' }}>
+                                            <p style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-muted)', marginBottom: '20px' }}>
                                                 {service.detail || service.summary}
                                             </p>
                                             {service.pdfLink && (
@@ -146,7 +144,7 @@ const ServicesPage: React.FC = () => {
                                                         display: 'inline-flex',
                                                         alignItems: 'center',
                                                         gap: '6px',
-                                                        fontSize: '14px',
+                                                        fontSize: '11px',
                                                         fontWeight: '800',
                                                         color: 'var(--accent-blue)',
                                                         textTransform: 'uppercase',
@@ -168,20 +166,13 @@ const ServicesPage: React.FC = () => {
                                             aria-label={`${detailPage ? 'Explore' : 'Discuss'} ${service.title}`}
                                             style={{ padding: '16px 24px', background: 'rgba(255,255,255,0.03)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
                                         >
-                                            <span style={{ fontSize: '14px', fontWeight: '900', letterSpacing: '0.05em' }}>{detailPage ? 'Explore service' : 'Discuss this service'}</span>
+                                            <span style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '0.1em' }}>{detailPage ? 'Explore service' : 'Discuss this service'}</span>
                                         </a>
                                     </div>
                                 </motion.div>
                             ); })}
                         </motion.div>
                 </div>
-            </section>
-
-            <section className="container service-directory" aria-labelledby="core-services-directory">
-                <h2 id="core-services-directory">Explore our core services</h2>
-                <nav aria-label="Core service pages">
-                    {servicePages.map(service => <a key={service.slug} href={servicePath(service)}>{service.label}</a>)}
-                </nav>
             </section>
 
             <SecurityCTA />

@@ -15,12 +15,9 @@
 .service-detail-faq details { padding: 20px 0; border-bottom: 1px solid var(--border); }
 .service-detail-faq summary { font-size: 1rem; cursor: pointer; font-weight: 600; }
 .service-detail-faq details p { margin: 16px 0 0; max-width: 850px; }
-.service-related nav, .service-directory nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.service-related nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .service-related p { margin-top: 24px; }
-.service-directory { padding: 32px 0; border-block: 1px solid var(--border); margin-top: 24px; }
-.service-directory h2 { font-size: 1.375rem; margin-bottom: 20px; }
-.service-directory a { color: var(--accent-blue); line-height: 1.65; padding: 4px 0; }
-.service-detail a:focus-visible, .service-directory a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 5px; }
+.service-detail a:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 5px; }
 @media (max-width: 640px) {
   .service-detail { padding-top: 105px; }
   .service-detail-hero { padding: 32px 0; }
